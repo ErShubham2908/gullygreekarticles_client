@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRightToBracket, faEnvelope, faLock } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '@/context/AuthContext';
+import GoogleSignInButton from '@/components/GoogleSignInButton';
 
 const ThreeHero = dynamic(() => import('@/components/ThreeHero'), { ssr: false });
 
@@ -68,7 +69,22 @@ function LoginForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <div className="mt-6">
+          <GoogleSignInButton
+            label="Continue with Google"
+            onSuccess={() => {
+              router.push(nextPath.startsWith('/') ? nextPath : '/');
+              router.refresh();
+            }}
+          />
+          <div className="my-5 flex items-center gap-3 text-xs text-ink-muted dark:text-neutral-500">
+            <span className="h-px flex-1 bg-editorial-border dark:bg-neutral-800" />
+            <span>or sign in with email</span>
+            <span className="h-px flex-1 bg-editorial-border dark:bg-neutral-800" />
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-ink dark:text-neutral-200">Email Address</label>
             <div className="relative">

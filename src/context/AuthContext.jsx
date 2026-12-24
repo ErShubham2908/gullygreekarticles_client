@@ -64,6 +64,22 @@ export function AuthProvider({ children }) {
     return data.user;
   }, [toast]);
 
+  const loginWithGoogle = useCallback(
+    async (credential, role = 'user') => {
+      const data = await apiRequest('/api/auth/google', {
+        method: 'POST',
+        body: { credential, role },
+        token: null,
+      });
+      setStoredToken(data.token);
+      setToken(data.token);
+      setUser(data.user);
+      toast.success(`Signed in with Google as ${data.user.name}!`, { title: 'Google Sign-In' });
+      return data.user;
+    },
+    [toast]
+  );
+
   const logout = useCallback(async () => {
     try {
       await apiRequest('/api/auth/logout', { method: 'POST' });
@@ -91,6 +107,7 @@ export function AuthProvider({ children }) {
         isSuperuser: user?.role === 'superuser' || user?.role === 'admin',
         login,
         register,
+        loginWithGoogle,
         logout,
         refreshUser,
       }}
