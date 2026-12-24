@@ -32,6 +32,8 @@ export function SocketProvider({ children }) {
       withCredentials: true,
       transports: ['websocket', 'polling'],
       autoConnect: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 5000,
     });
 
     instance.on('connect', () => setConnected(true));
