@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-source-serif: 'Source Serif 4', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #191919;
+  }
+
+  html.dark {
+    background-color: #0e1014;
+    color: #f3f4f6;
+  }
+
+  body {
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.article-prose {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.22rem;
+  line-height: 1.82;
+  color: #242424;
+  letter-spacing: -0.003em;
+}
+
+.dark .article-prose {
+  color: #e5e7eb;
+}
+
+.article-prose p {
+  margin-bottom: 1.5rem;
+}
+
+.paywall-fade-mask {
+  position: relative;
+}
+
+.paywall-fade-mask::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.85) 55%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+.dark .paywall-fade-mask::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 16, 20, 0) 0%,
+    rgba(14, 16, 20, 0.85) 55%,
+    rgba(14, 16, 20, 1) 100%
+  );
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-800 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-white dark:text-ink dark:hover:bg-neutral-200;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-editorial-accent px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-editorial-accent-dark hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-ink hover:bg-neutral-50 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-neutral-400 dark:hover:bg-neutral-800;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.card-lift {
+  @apply transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-editorial dark:hover:shadow-editorial-dark;
+}
+
+/* Read Mode Highlighter Swatches & Marks (Light + Dark Mode) */
+.hl-dot-yellow {
+  background-color: #fde047;
+  border-color: #ca8a04;
+}
+.hl-dot-green {
+  background-color: #86efac;
+  border-color: #16a34a;
+}
+.hl-dot-red {
+  background-color: #fca5a5;
+  border-color: #dc2626;
+}
+.hl-dot-blue {
+  background-color: #7dd3fc;
+  border-color: #0284c7;
+}
+
+.hl-mark-yellow {
+  background-color: rgba(254, 240, 138, 0.92);
+  color: #191919;
+}
+.hl-mark-green {
+  background-color: rgba(187, 247, 208, 0.92);
+  color: #14532d;
+}
+.hl-mark-red {
+  background-color: rgba(254, 202, 202, 0.92);
+  color: #7f1d1d;
+}
+.hl-mark-blue {
+  background-color: rgba(186, 230, 253, 0.92);
+  color: #0c4a6e;
+}
+
+.dark .hl-mark-yellow {
+  background-color: rgba(250, 204, 21, 0.34);
+  color: #fef9c3;
+}
+.dark .hl-mark-green {
+  background-color: rgba(34, 197, 94, 0.34);
+  color: #dcfce7;
+}
+.dark .hl-mark-red {
+  background-color: rgba(239, 68, 68, 0.36);
+  color: #fee2e2;
+}
+.dark .hl-mark-blue {
+  background-color: rgba(56, 189, 248, 0.34);
+  color: #e0f2fe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
